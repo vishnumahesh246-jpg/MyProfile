@@ -1,0 +1,40 @@
+/* Additional animations & polish */
+:root{
+  --radius:12px;
+  --timing-fast:200ms;
+  --timing-medium:420ms;
+}
+
+html,body{height:100%}
+body{font-family:'Inter', system-ui, Arial, sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Navigation underline animation */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#4fb1ff);bottom:-6px;border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform var(--timing-fast) ease}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* subtle header shadow */
+.site-header{backdrop-filter: blur(6px);}
+
+/* Scroll indicator */
+.scroll-indicator{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:34px;height:34px;border-radius:999px;border:1px solid rgba(15,23,42,0.06);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.3));box-shadow:0 6px 18px rgba(11,105,255,0.06)}
+.scroll-indicator .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:scrollDot 1.6s infinite}
+@keyframes scrollDot{0%{transform:translateY(-4px);opacity:0}50%{transform:translateY(4px);opacity:1}100%{transform:translateY(-4px);opacity:0}}
+
+/* Project card visuals */
+.project-card{perspective:900px;transform-style:preserve-3d}
+.project-card .content{transition:transform var(--timing-medium) cubic-bezier(.2,.9,.2,1),box-shadow var(--timing-medium);transform-origin:center}
+.project-card:hover .content{box-shadow:0 30px 60px rgba(11,105,255,0.07)}
+
+/* thumbnail placeholder */
+.project-card .thumb{height:120px;border-radius:8px;background:linear-gradient(180deg,#eef9ff,#f7fbff);margin-bottom:10px;border:1px solid #e6f5ff}
+
+/* small utility */
+.center{text-align:center}
+
+/* Reveal stagger variable support */
+.reveal{transition-delay:var(--reveal-delay,0ms)}
+
+@media (max-width:720px){
+  .hero{padding:1rem}
+}
